@@ -51,8 +51,6 @@ def test_rk4_energy_conservation():
     _, _, E_history = compute_energy(y_history, m1, m2, L1, L2, g)
     E0 = E_history[0]
 
-    # Error relativo de energía
     energy_drift = np.abs((E_history - E0) / E0)
 
-    # El drift máximo en RK4 debe ser inferior a 1e-3
     assert np.max(energy_drift) < 1e-3
